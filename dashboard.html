@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SpendShield Dashboard</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="dashboard-container">
+        <header class="dashboard-header">
+            <div class="header-content">
+                <div class="logo">
+                    <span class="logo-icon">🛡️</span>
+                    <h1>SpendShield Dashboard</h1>
+                </div>
+                <div class="header-actions">
+                    <button class="btn secondary" id="exportBtn">Export Data</button>
+                    <button class="btn secondary" id="darkModeBtn">🌙</button>
+                </div>
+            </div>
+        </header>
+
+        <nav class="dashboard-nav">
+            <button class="nav-btn active" data-tab="overview">Overview</button>
+            <button class="nav-btn" data-tab="history">Spending History</button>
+            <button class="nav-btn" data-tab="analytics">Analytics</button>
+            <button class="nav-btn" data-tab="settings">Settings</button>
+        </nav>
+
+        <main class="dashboard-content">
+            <!-- Overview Tab -->
+            <div class="tab-content active" id="overview">
+                <div class="overview-grid">
+                    <div class="overview-card">
+                        <h3>Budget Overview</h3>
+                        <div class="budget-stats">
+                            <div class="stat-item">
+                                <span class="stat-label">Total Budget</span>
+                                <span class="stat-value" id="totalBudget">$0</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Spent</span>
+                                <span class="stat-value spent" id="totalSpent">$0</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Remaining</span>
+                                <span class="stat-value remaining" id="totalRemaining">$0</span>
+                            </div>
+                        </div>
+                        <div class="budget-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="overviewProgress"></div>
+                            </div>
+                            <span class="progress-text" id="progressText">0%</span>
+                        </div>
+                    </div>
+
+                    <div class="overview-card">
+                        <h3>Category Breakdown</h3>
+                        <div class="category-chart-container">
+                            <canvas id="categoryChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="overview-card">
+                        <h3>Recent Purchases</h3>
+                        <div class="recent-purchases" id="recentPurchases">
+                            <!-- Recent purchases will be populated here -->
+                        </div>
+                    </div>
+
+                    <div class="overview-card">
+                        <h3>Price Alerts</h3>
+                        <div class="price-alerts" id="priceAlerts">
+                            <!-- Price alerts will be populated here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- History Tab -->
+            <div class="tab-content" id="history">
+                <div class="history-controls">
+                    <div class="date-range">
+                        <label>Date Range:</label>
+                        <select id="dateRangeSelect">
+                            <option value="7">Last 7 days</option>
+                            <option value="30" selected>Last 30 days</option>
+                            <option value="90">Last 90 days</option>
+                            <option value="365">Last year</option>
+                        </select>
+                    </div>
+                    <button class="btn primary" id="exportHistoryBtn">Export to CSV</button>
+                </div>
+                
+                <div class="history-table-container">
+                    <table class="history-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Item</th>
+                                <th>Category</th>
+                                <th>Site</th>
+                                <th>Price</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="historyTableBody">
+                            <!-- History data will be populated here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Analytics Tab -->
+            <div class="tab-content" id="analytics">
+                <div class="analytics-grid">
+                    <div class="analytics-card">
+                        <h3>Spending Trends</h3>
+                        <div class="chart-container">
+                            <canvas id="trendsChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="analytics-card">
+                        <h3>Category Analysis</h3>
+                        <div class="chart-container">
+                            <canvas id="categoryAnalysisChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="analytics-card">
+                        <h3>Site Comparison</h3>
+                        <div class="chart-container">
+                            <canvas id="siteComparisonChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="analytics-card">
+                        <h3>Budget Performance</h3>
+                        <div class="chart-container">
+                            <canvas id="budgetPerformanceChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings Tab -->
+            <div class="tab-content" id="settings">
+                <div class="settings-grid">
+                    <div class="settings-card">
+                        <h3>Budget Settings</h3>
+                        <div class="setting-group">
+                            <label for="overallBudgetInput">Overall Budget:</label>
+                            <input type="number" id="overallBudgetInput" min="1" step="0.01">
+                        </div>
+                        
+                        <div class="category-settings">
+                            <h4>Category Budgets</h4>
+                            <div id="categoryBudgetInputs">
+                                <!-- Category budget inputs will be populated here -->
+                            </div>
+                            <button class="btn secondary" id="addCategoryBtn">Add Category</button>
+                        </div>
+                    </div>
+
+                    <div class="settings-card">
+                        <h3>Notification Settings</h3>
+                        <div class="setting-group">
+                            <label>
+                                <input type="checkbox" id="notificationsEnabled">
+                                Enable Notifications
+                            </label>
+                        </div>
+                        <div class="setting-group">
+                            <label for="notificationThreshold">Alert Threshold (%):</label>
+                            <input type="number" id="notificationThreshold" min="50" max="95" value="80">
+                        </div>
+                        <div class="setting-group">
+                            <label>
+                                <input type="checkbox" id="priceDropAlerts">
+                                Price Drop Alerts
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="settings-card">
+                        <h3>Display Settings</h3>
+                        <div class="setting-group">
+                            <label>
+                                <input type="checkbox" id="darkModeToggle">
+                                Dark Mode
+                            </label>
+                        </div>
+                        <div class="setting-group">
+                            <label for="currencySelect">Currency:</label>
+                            <select id="currencySelect">
+                                <option value="USD" selected>USD ($)</option>
+                                <option value="EUR">EUR (€)</option>
+                                <option value="GBP">GBP (£)</option>
+                                <option value="CAD">CAD (C$)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="settings-card">
+                        <h3>Data Management</h3>
+                        <div class="setting-group">
+                            <button class="btn secondary" id="clearDataBtn">Clear All Data</button>
+                            <button class="btn secondary" id="resetSettingsBtn">Reset to Defaults</button>
+                        </div>
+                        <div class="setting-group">
+                            <button class="btn primary" id="saveSettingsBtn">Save All Settings</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>

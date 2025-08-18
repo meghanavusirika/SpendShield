@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SpendShield Test Page</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .test-section {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .price {
+            font-size: 24px;
+            color: #2563eb;
+            font-weight: bold;
+        }
+        .cart-total {
+            background: #e8f5e8;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+        .product {
+            border: 1px solid #ddd;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+        }
+        .btn {
+            background: #2563eb;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        .btn:hover {
+            background: #1d4ed8;
+        }
+    </style>
+</head>
+<body>
+    <h1>🛡️ SpendShield Test Page</h1>
+    <p>This page is designed to test the SpendShield Chrome extension. It simulates a shopping site with various price elements.</p>
+
+    <div class="test-section">
+        <h2>Product Page Test</h2>
+        <div class="product">
+            <h3>Test Product - Wireless Headphones</h3>
+            <p class="price">$129.99</p>
+            <p>High-quality wireless headphones with noise cancellation.</p>
+            <button class="btn">Add to Cart</button>
+        </div>
+    </div>
+
+    <div class="test-section">
+        <h2>Cart Test</h2>
+        <div class="cart-total">
+            <h3>Cart Total: <span class="price">$129.99</span></h3>
+            <p>1 item in cart</p>
+        </div>
+        <div class="product">
+            <h4>Cart Item 1</h4>
+            <p>Wireless Headphones - $129.99</p>
+            <p>Quantity: 1</p>
+        </div>
+    </div>
+
+    <div class="test-section">
+        <h2>Multiple Products Test</h2>
+        <div class="product">
+            <h3>Laptop Stand</h3>
+            <p class="price">$45.50</p>
+            <button class="btn">Add to Cart</button>
+        </div>
+        <div class="product">
+            <h3>USB-C Cable</h3>
+            <p class="price">$12.99</p>
+            <button class="btn">Add to Cart</button>
+        </div>
+        <div class="product">
+            <h3>Mouse Pad</h3>
+            <p class="price">$8.75</p>
+            <button class="btn">Add to Cart</button>
+        </div>
+    </div>
+
+    <div class="test-section">
+        <h2>Extension Status</h2>
+        <div id="extension-status">
+            <p>Checking extension status...</p>
+        </div>
+        <button class="btn" onclick="checkExtension()">Check Extension</button>
+        <button class="btn" onclick="testPriceDetection()">Test Price Detection</button>
+    </div>
+
+    <div class="test-section">
+        <h2>Test Instructions</h2>
+        <ol>
+            <li>Make sure the SpendShield extension is loaded in Chrome</li>
+            <li>Refresh this page to see if prices are detected</li>
+            <li>Click the extension icon to see budget information</li>
+            <li>Check the browser console for any error messages</li>
+            <li>Try adding items to see cart tracking in action</li>
+        </ol>
+    </div>
+
+    <script>
+        // Test extension functionality
+        function checkExtension() {
+            const statusDiv = document.getElementById('extension-status');
+            
+            if (typeof chrome !== 'undefined' && chrome.runtime) {
+                statusDiv.innerHTML = `
+                    <p style="color: green;">✅ Chrome Extensions API detected</p>
+                    <p>Extension environment is available</p>
+                `;
+            } else {
+                statusDiv.innerHTML = `
+                    <p style="color: red;">❌ Chrome Extensions API not detected</p>
+                    <p>This page is not running in a Chrome extension context</p>
+                `;
+            }
+        }
+
+        function testPriceDetection() {
+            const prices = document.querySelectorAll('.price');
+            const statusDiv = document.getElementById('extension-status');
+            
+            statusDiv.innerHTML = `
+                <p>🔍 Found ${prices.length} price elements on this page:</p>
+                <ul>
+                    ${Array.from(prices).map(price => `<li>${price.textContent}</li>`).join('')}
+                </ul>
+                <p>If the extension is working, these prices should be detected automatically.</p>
+            `;
+        }
+
+        // Auto-check extension status when page loads
+        window.addEventListener('load', () => {
+            setTimeout(checkExtension, 1000);
+        });
+
+        // Simulate cart updates
+        document.querySelectorAll('.btn').forEach(btn => {
+            if (btn.textContent === 'Add to Cart') {
+                btn.addEventListener('click', function() {
+                    const product = this.closest('.product');
+                    const productName = product.querySelector('h3').textContent;
+                    const price = product.querySelector('.price').textContent;
+                    
+                    alert(`Added to cart: ${productName} - ${price}`);
+                    
+                    // Update cart total
+                    const cartTotal = document.querySelector('.cart-total .price');
+                    const currentTotal = parseFloat(cartTotal.textContent.replace('$', ''));
+                    const newPrice = parseFloat(price.replace('$', ''));
+                    cartTotal.textContent = `$${(currentTotal + newPrice).toFixed(2)}`;
+                });
+            }
+        });
+    </script>
+</body>
+</html>

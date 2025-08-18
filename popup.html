@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SpendShield</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <span class="logo-icon">🛡️</span>
+                <h1>SpendShield</h1>
+            </div>
+            <button class="settings-btn" id="settingsBtn">⚙️</button>
+        </header>
+
+        <div class="budget-overview">
+            <div class="budget-header">
+                <h2>Budget Overview</h2>
+                <div class="connection-status" id="connectionStatus">
+                    <span class="status-dot" id="statusDot"></span>
+                    <span class="status-text" id="statusText">Checking...</span>
+                </div>
+            </div>
+            <div class="budget-item">
+                <span class="label">Overall Budget</span>
+                <span class="amount" id="overallBudget">$0</span>
+            </div>
+            <div class="budget-item">
+                <span class="label">Current Total</span>
+                <span class="amount current" id="currentTotal">$0</span>
+            </div>
+            <div class="budget-item">
+                <span class="label">Remaining</span>
+                <span class="amount remaining" id="remainingBudget">$0</span>
+            </div>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <div class="category-budgets" id="categoryBudgets">
+            <!-- Category budgets will be populated here -->
+        </div>
+
+        <div class="cart-summary" id="cartSummary">
+            <h3>Cart Summary</h3>
+            <div class="cart-items" id="cartItems">
+                <!-- Cart items will be populated here -->
+            </div>
+        </div>
+
+        <div class="actions">
+            <button class="btn primary" id="openDashboardBtn">Open Dashboard</button>
+            <button class="btn secondary" id="addToCartBtn">Add Current Item</button>
+            <button class="btn secondary" id="detectCartBtn">Detect Cart</button>
+            <button class="btn secondary" id="debugCartBtn">Debug Cart</button>
+            <button class="btn secondary" id="refreshContentBtn">Refresh Content</button>
+            <button class="btn secondary" id="testCartBtn">Test Cart</button>
+        </div>
+
+        <div class="notifications" id="notifications">
+            <!-- Notifications will appear here -->
+        </div>
+
+        <!-- Debug Section (can be removed in production) -->
+        <div class="debug-section" id="debugSection" style="display: none;">
+            <h4>Debug Info</h4>
+            <div id="debugInfo">
+                <p>Click "Show Debug Info" to see extension status</p>
+            </div>
+            <button class="btn secondary" id="showDebugBtn">Show Debug Info</button>
+        </div>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>
