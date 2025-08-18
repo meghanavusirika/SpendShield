@@ -61,10 +61,7 @@ SpendShield is a powerful Chrome extension that helps you track your spending ac
 5. **Pin the Extension**
    - Click the puzzle piece icon in Chrome's toolbar
    - Find SpendShield and click the pin icon
-
-### Method 2: Install from Chrome Web Store (Coming Soon)
-
-Once published, you'll be able to install directly from the Chrome Web Store.
+     
 
 ## 📖 Usage Guide
 
@@ -231,47 +228,6 @@ npm install
 # Follow the installation instructions above
 ```
 
-### Code Style
-- Use ES6+ JavaScript features
-- Follow Chrome extension best practices
-- Maintain consistent code formatting
-- Add comments for complex logic
-- Include error handling
-
 ## 📝 License
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## 🙏 Acknowledgments
-
-- **Chrome Extensions Team**: For the excellent extension platform
-- **Chart.js**: For beautiful data visualization
-- **Open Source Community**: For inspiration and best practices
-
-## 📞 Support
-
-- **GitHub Issues**: Report bugs and request features
-- **Documentation**: Check this README and code comments
-- **Community**: Join discussions in GitHub Discussions
-
-## 🔮 Roadmap
-
-### Upcoming Features
-- [ ] **Mobile App**: Companion app for iOS/Android
-- [ ] **AI Insights**: Smart spending recommendations
-- [ ] **Receipt Scanning**: OCR for physical receipts
-- [ ] **Budget Templates**: Pre-configured budget categories
-- [ ] **Social Features**: Share budgets with family members
-- [ ] **Investment Tracking**: Portfolio and investment monitoring
-
-### Version History
-- **v1.0.0**: Initial release with core features
-- **v1.1.0**: Enhanced analytics and reporting
-- **v1.2.0**: Mobile optimization and sync improvements
-- **v2.0.0**: AI-powered insights and recommendations
-
----
-
-**Made with ❤️ for smart shoppers everywhere**
-
-*SpendShield - Your financial guardian in the digital shopping world*
